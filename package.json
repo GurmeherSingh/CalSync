@@ -1,0 +1,14 @@
+{
+  "name": "calsync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chat-first Canvas assistant with local actions",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "poll": "node src/poll.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

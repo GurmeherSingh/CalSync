@@ -1,0 +1,6 @@
+{
+  "canvasBaseUrl": "https://canvas.instructure.com",
+  "canvasApiToken": "PASTE_TOKEN_HERE",
+  "projectRoot": "./assignments",
+  "allowedCommands": ["git", "npm", "node"]
+}
