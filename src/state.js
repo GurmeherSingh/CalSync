@@ -8,6 +8,12 @@ function defaultState() {
     assignmentsById: {},
     assignmentPaths: {},
     newAssignmentIds: [],
+    filesById: {},
+    filesByCourse: {},
+    downloadedFiles: {},
+    conversation: {
+      sessions: {},
+    },
   };
 }
 
@@ -62,8 +68,42 @@ function recordAssignments(state, courses, assignments) {
   state.lastPollAt = new Date().toISOString();
 }
 
+function recordFiles(state, courseId, files) {
+  if (!state.filesByCourse[courseId]) {
+    state.filesByCourse[courseId] = [];
+  }
+
+  const fileIds = [];
+  files.forEach((file) => {
+    fileIds.push(file.id);
+    state.filesById[file.id] = {
+      id: file.id,
+      display_name: file.display_name,
+      filename: file.filename,
+      content_type: file.content_type,
+      size: file.size,
+      url: file.url,
+      folder_id: file.folder_id,
+      course_id: courseId,
+      created_at: file.created_at,
+      updated_at: file.updated_at,
+    };
+  });
+
+  state.filesByCourse[courseId] = fileIds;
+}
+
+function recordDownload(state, fileId, localPath) {
+  state.downloadedFiles[fileId] = {
+    localPath,
+    downloadedAt: new Date().toISOString(),
+  };
+}
+
 module.exports = {
   loadState,
   saveState,
   recordAssignments,
+  recordFiles,
+  recordDownload,
 };
