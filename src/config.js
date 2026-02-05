@@ -29,6 +29,8 @@ function resolveConfig() {
       "./assignments",
     allowedCommands: fileConfig.allowedCommands || [],
     statePath: path.resolve(process.cwd(), "data", "state.json"),
+    geminiApiKey: process.env.GEMINI_API_KEY || fileConfig.geminiApiKey,
+    geminiModel: fileConfig.geminiModel || "gemini-1.5-flash",
   };
 
   if (!config.canvasBaseUrl) {
